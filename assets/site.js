@@ -74,52 +74,6 @@
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   });
 
-  /* ---------- Savings calculator ---------- */
-
-  const calc = document.querySelector('[data-calc]');
-  if (calc) {
-    const DAYS = 250;
-    const nf = new Intl.NumberFormat('en-US');
-    const nf1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-    const input = (k) => calc.querySelector('[data-in="' + k + '"]');
-    const out = (k) => calc.querySelectorAll('[data-out="' + k + '"]');
-    const mail = calc.querySelector('[data-calc-mail]');
-
-    function update() {
-      const times = Number(input('times').value);
-      const minutes = Number(input('minutes').value);
-      const share = Number(input('share').value);
-      const manual = (times * minutes * DAYS) / 60;
-      const saved = manual * share / 100;
-      const fte = saved / (8 * DAYS);
-      out('times').forEach((el) => { el.textContent = nf.format(times); });
-      out('minutes').forEach((el) => { el.textContent = nf.format(minutes); });
-      out('share').forEach((el) => { el.textContent = share + '%'; });
-      out('hours').forEach((el) => { el.textContent = nf.format(Math.round(saved)); });
-      out('manual').forEach((el) => { el.textContent = nf.format(Math.round(manual)); });
-      out('left').forEach((el) => { el.textContent = nf.format(Math.round(manual - saved)); });
-      out('fte').forEach((el) => { el.textContent = nf1.format(fte); });
-      calc.style.setProperty('--left', String(Math.max(0.02, 1 - share / 100)));
-      ['times', 'minutes', 'share'].forEach((k) => {
-        const el = input(k);
-        el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
-      });
-      if (mail) {
-        const l = lang();
-        const subject = l === 'ar'
-          ? 'أتمتة مهمة: ' + times + ' مرة باليوم، ' + minutes + ' دقائق كل مرة'
-          : 'Automating a task: ' + times + ' times a day, ' + minutes + ' minutes each';
-        const body = l === 'ar'
-          ? 'مرحبا سامي،\n\nعندي مهمة تتكرر ' + times + ' مرة باليوم وتأخذ حوالي ' + minutes + ' دقائق كل مرة. الحاسبة تقدّر توفير حوالي ' + nf.format(Math.round(saved)) + ' ساعة بالسنة. ممكن نحكي؟\n'
-          : 'Hi Sami,\n\nI have a task that happens ' + times + ' times a day and takes about ' + minutes + ' minutes each time. Your calculator estimates about ' + nf.format(Math.round(saved)) + ' hours a year could be saved. Can we talk?\n';
-        mail.setAttribute('href', 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
-      }
-    }
-    calc.addEventListener('input', update);
-    langListeners.push(update);
-    update();
-  }
-
   applyLang(lang(), false);
 
   /* ---------- Process canvas ---------- */
