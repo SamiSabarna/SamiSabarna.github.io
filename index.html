@@ -68,10 +68,6 @@
   <!-- Icon sprite -->
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="g-accent" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#22d3ee"/>
-        <stop offset="1" stop-color="#a78bfa"/>
-      </linearGradient>
       <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7.2 8.2 5.8 8.2-5.8"/></g></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></g></symbol>
       <symbol id="i-robot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M3 12.5v3M21 12.5v3"/></g><circle cx="9.5" cy="13.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1.3" fill="currentColor"/></symbol>
@@ -161,14 +157,14 @@
           <svg class="bpmn" viewBox="0 0 640 380" dir="ltr" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="g-flow" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="610" y2="0">
-                <stop offset="0" stop-color="#22d3ee"/>
-                <stop offset="1" stop-color="#a78bfa"/>
+                <stop offset="0" style="stop-color: var(--accent)"/>
+                <stop offset="1" style="stop-color: var(--accent-2)"/>
               </linearGradient>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0 1 9 5 0 9z" fill="#3b5b86"/>
+                <path d="M0 1 9 5 0 9z" style="fill: var(--flow)"/>
               </marker>
               <marker id="arrow-lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0 1 9 5 0 9z" fill="#8fdcf3"/>
+                <path d="M0 1 9 5 0 9z" style="fill: var(--accent)"/>
               </marker>
               <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
                 <feGaussianBlur stdDeviation="3.5" result="b"/>

@@ -78,7 +78,7 @@
     erp:   { node: 'erp',   key: 'api',     en: 'Invoice posted to the ERP', ar: 'رُحّلت الفاتورة إلى ERP' },
     end:   { node: 'end',   key: 'done',    en: 'Process complete', ar: 'اكتملت العملية' }
   };
-  const KEY_COLOR = { start: '#22d3ee', rpa: '#22d3ee', ai: '#a78bfa', gw: '#a78bfa', team: '#e2e8f0', erp: '#818cf8', end: '#22d3ee' };
+  const KEY_COLOR = { start: 'var(--accent)', rpa: 'var(--accent)', ai: 'var(--accent-2)', gw: 'var(--accent-2)', team: 'var(--node-team)', erp: 'var(--accent-3)', end: 'var(--accent)' };
 
   // [sequence flow to travel, step reached]
   const PATH_STRAIGHT = [[null, 'start'], ['f1', 'rpa'], ['f2', 'ai'], ['f3', 'gwYes'], ['f4y', 'erp'], ['f6', 'end']];
