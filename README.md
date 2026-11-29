@@ -29,3 +29,7 @@ Each piece of text appears twice, once in an element with `lang="en"` and once w
 
 Replace `assets/Sami_Sabarna_CV.pdf` with the new PDF under the same file name. The buttons keep working with no other change.
 On GitHub: open `assets/`, choose **Add file > Upload files**, drop the new PDF with the same name, and commit. The site updates in about a minute.
+
+## After changing CSS or JavaScript
+
+Bump the `?v=` number on the `site.css` and `site.js` links in `index.html` (and `site.css` in `404.html`), so phones and browsers load the new files instead of a cached copy.
