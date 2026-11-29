@@ -361,7 +361,33 @@ html[lang="ar"] h1 {
 }
 .canvas[data-state="running"] .canvas-dot,
 .canvas[data-state="static"] .canvas-dot { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
-.canvas-title { flex: 1; min-width: 0; margin: 0; color: var(--muted); font-size: .875rem; }
+.canvas-tabs { display: flex; flex: 1; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.canvas-tabs::-webkit-scrollbar { display: none; }
+.canvas-tab {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.canvas-tab:hover { color: var(--text); }
+.canvas-tab[aria-pressed="true"] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+@media (max-width: 560px) {
+  .canvas-bar { flex-wrap: wrap; }
+  .canvas-tabs { order: 3; flex-basis: 100%; }
+  .canvas-toggle { margin-inline-start: auto; }
+}
 
 .canvas-toggle {
   display: inline-flex;
@@ -727,3 +753,148 @@ html[lang="ar"] .contact-title { line-height: 1.38; max-width: 20ch; }
 /* Latin terms inside Arabic text (".NET", "C#", "Co.") keep their own direction */
 .chip, .role-org { unicode-bidi: plaintext; }
 bdi { unicode-bidi: isolate; }
+
+/* ---------- Project details ---------- */
+
+.project-more {
+  align-self: flex-start;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.project-more:hover { text-decoration-color: var(--accent); }
+
+.case-dialog {
+  --c: var(--accent);
+  width: min(900px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .5);
+}
+.case-dialog[data-sector="gov"] { --c: var(--accent-2); }
+.case-dialog::backdrop { background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.case-dialog[open] { animation: case-in .22s ease-out; }
+@keyframes case-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.case-inner { position: relative; padding: clamp(24px, 4vw, 44px); background: var(--card-bg); }
+.case-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+.case-close:hover { border-color: var(--accent); }
+.case-dialog h3 { margin: 0 0 12px; padding-inline-end: 52px; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); font-weight: 600; line-height: 1.2; }
+.case-lead { max-width: 64ch; margin: 0; color: var(--text-2); font-size: 1.0625rem; }
+.case-dialog h4 { margin: 32px 0 14px; color: var(--muted); font-size: .9375rem; font-weight: 550; }
+.case-cols { display: grid; gap: 0 48px; }
+@media (min-width: 760px) { .case-cols { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.case-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.case-list li { position: relative; padding-inline-start: 22px; color: var(--text-2); }
+.case-list li::before { content: ""; position: absolute; top: .65em; inset-inline-start: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.case-note { margin: 22px 0 0; color: var(--faint); font-size: .875rem; }
+
+/* Solution sketch: systems as BPMN-style tasks joined by sequence flows */
+.arch { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .arch { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 38px; } }
+.arch-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--node-stroke);
+  border-radius: 12px;
+  background: var(--node-fill);
+}
+.arch-node.is-core { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 14%, transparent); }
+.arch-kind { color: var(--muted); font-size: .8125rem; }
+.arch-node.is-core .arch-kind { color: var(--c); }
+.arch-name { color: var(--text); font-weight: 500; line-height: 1.4; }
+.arch-node + .arch-node::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  inset-inline-start: 30px;
+  width: 2px;
+  height: 23px;
+  background: var(--flow);
+}
+.arch-node + .arch-node::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  inset-inline-start: 26px;
+  border-inline: 5px solid transparent;
+  border-top: 7px solid var(--flow);
+}
+@media (min-width: 720px) {
+  .arch-node + .arch-node::before { top: 50%; inset-inline-start: -38px; width: 31px; height: 2px; margin-top: -1px; }
+  .arch-node + .arch-node::after {
+    top: 50%;
+    inset-inline-start: -9px;
+    margin-top: -5px;
+    border-block: 5px solid transparent;
+    border-inline: 0;
+    border-left: 7px solid var(--flow);
+  }
+  html[dir="rtl"] .arch-node + .arch-node::after { border-left: 0; border-right: 7px solid var(--flow); }
+}
+
+/* ---------- Savings calculator ---------- */
+
+.calc { display: grid; gap: 24px; }
+@media (min-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; } }
+.calc-inputs, .calc-result { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line-2); border-radius: 16px; background: var(--card-bg); }
+.calc-inputs { display: grid; align-content: start; gap: 28px; }
+.field { display: grid; gap: 12px; cursor: pointer; }
+.field-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.field-label { color: var(--text-2); }
+.field-value { color: var(--text); font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.field input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.calc-note { margin: 0; color: var(--faint); font-size: .875rem; }
+.calc-result { display: flex; flex-direction: column; align-items: flex-start; }
+.result-label { margin: 0; color: var(--muted); }
+.result-big {
+  margin: 6px 0 8px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 4vw, 5rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: var(--display-tracking);
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: var(--display-axes);
+}
+.result-sub { margin: 0 0 26px; color: var(--text-2); }
+.result-sub strong { color: var(--text); font-weight: 600; }
+.bars { display: grid; gap: 12px; width: 100%; margin-bottom: 28px; }
+.bar-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 84px; align-items: center; gap: 12px; color: var(--muted); font-size: .875rem; }
+.bar { height: 10px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.bar-fill { display: block; height: 100%; border-radius: inherit; transition: width .25s ease; }
+.bar-fill.is-manual { width: 100%; background: var(--node-stroke); }
+.bar-fill.is-auto { width: calc(var(--left, .2) * 100%); background: var(--grad); }
+html[dir="rtl"] .bar-fill.is-auto { background: linear-gradient(270deg, var(--accent), var(--accent-2)); }
+.bar-val { color: var(--text-2); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.calc-disclaimer { margin: 14px 0 0; color: var(--faint); font-size: .8125rem; }

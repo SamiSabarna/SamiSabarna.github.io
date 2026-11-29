@@ -78,6 +78,8 @@
       <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.7 3.6-5.6 7-5.6s6.2 1.9 7 5.6"/></g></symbol>
       <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M6.5 7h11v3.5a5.5 5.5 0 0 1-11 0zM12 16v5"/></g></symbol>
       <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9h18M8 13h5M8 16h8"/></g></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.4 7.2 4.4-2.4 4.4 2.4-1.4-7.2"/><path d="m9.8 9 1.5 1.5 3-3"/></g></symbol>
       <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.4 1.5 3.4 2.3 5.5 2.3s4.1-.8 5.5-2.3V11M21.5 9v5"/></g></symbol>
@@ -142,17 +144,21 @@
           </ul>
         </div>
 
-        <figure class="canvas" data-canvas data-state="idle" aria-labelledby="canvas-title">
+        <figure class="canvas" data-canvas data-state="idle" aria-label="Animated process example" data-aria-en="Animated process example" data-aria-ar="مثال متحرك على إجراء مؤتمت">
           <div class="canvas-bar">
             <span class="canvas-dot" aria-hidden="true"></span>
-            <p class="canvas-title" id="canvas-title"><span lang="en">Example: invoice intake</span><span lang="ar">مثال: استلام فاتورة</span></p>
+            <div class="canvas-tabs" role="group" aria-label="Choose an example" data-aria-en="Choose an example" data-aria-ar="اختر مثالاً">
+              <button type="button" class="canvas-tab" data-scenario="invoice" aria-pressed="true"><span lang="en">Invoice</span><span lang="ar">فاتورة</span></button>
+              <button type="button" class="canvas-tab" data-scenario="onboarding" aria-pressed="false"><span lang="en">New hire</span><span lang="ar">موظف جديد</span></button>
+              <button type="button" class="canvas-tab" data-scenario="loan" aria-pressed="false"><span lang="en">Loan request</span><span lang="ar">طلب قرض</span></button>
+            </div>
             <button class="canvas-toggle" type="button" data-canvas-toggle>
               <span class="when-running"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span lang="en">Pause</span><span lang="ar">إيقاف</span></span>
               <span class="when-paused"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">Play</span><span lang="ar">تشغيل</span></span>
             </button>
           </div>
-          <p class="sr-only" lang="en">An animated example of an automated process. An invoice email arrives, a bot saves the attachment, AI reads the fields, unclear cases go to a person for review, and the invoice is posted to the ERP system.</p>
-          <p class="sr-only" lang="ar">مثال متحرك على إجراء مؤتمت: يصل بريد يحمل فاتورة، فيحفظ الروبوت المرفق، ويقرأ الذكاء الاصطناعي البيانات، وتذهب الحالات غير الواضحة إلى موظف للمراجعة، ثم تُرحَّل الفاتورة إلى نظام ERP.</p>
+          <p class="sr-only" lang="en">An animated BPMN swimlane diagram of an automated process, with three examples: invoice intake, onboarding a new employee and approving a loan. In each one a bot and AI handle the routine steps, unclear cases go to a person, and the result is recorded in the main system.</p>
+          <p class="sr-only" lang="ar">مخطط BPMN متحرك لإجراء مؤتمت، فيه ثلاثة أمثلة: استلام فاتورة، وتعيين موظف جديد، والموافقة على قرض. في كل مثال يتولى الروبوت والذكاء الاصطناعي الخطوات الروتينية، وتذهب الحالات غير الواضحة إلى موظف، ثم تُسجَّل النتيجة في النظام الأساسي.</p>
 
           <svg class="bpmn" viewBox="0 0 640 380" dir="ltr" aria-hidden="true" focusable="false">
             <defs>
@@ -181,15 +187,16 @@
               <line x1="30" y1="0" x2="30" y2="380"/>
             </g>
             <g class="lane-labels">
-              <text lang="en" transform="translate(19 38) rotate(-90)">Email</text>
-              <text lang="ar" transform="translate(19 38) rotate(-90)">البريد</text>
-              <text lang="en" transform="translate(19 114) rotate(-90)">Bot</text>
-              <text lang="ar" transform="translate(19 114) rotate(-90)">الروبوت</text>
-              <text lang="en" transform="translate(19 190) rotate(-90)">AI</text>
-              <text lang="ar" transform="translate(19 190) rotate(-90)">ذكاء اصطناعي</text>
-              <text lang="en" transform="translate(19 266) rotate(-90)">Team</text>
-              <text lang="ar" transform="translate(19 266) rotate(-90)">الفريق</text>
-              <text transform="translate(19 342) rotate(-90)">ERP</text>
+              <text lang="en" data-lane="0" transform="translate(19 38) rotate(-90)">Email</text>
+              <text lang="ar" data-lane="0" transform="translate(19 38) rotate(-90)">البريد</text>
+              <text lang="en" data-lane="1" transform="translate(19 114) rotate(-90)">Bot</text>
+              <text lang="ar" data-lane="1" transform="translate(19 114) rotate(-90)">الروبوت</text>
+              <text lang="en" data-lane="2" transform="translate(19 190) rotate(-90)">AI</text>
+              <text lang="ar" data-lane="2" transform="translate(19 190) rotate(-90)">ذكاء اصطناعي</text>
+              <text lang="en" data-lane="3" transform="translate(19 266) rotate(-90)">Team</text>
+              <text lang="ar" data-lane="3" transform="translate(19 266) rotate(-90)">الفريق</text>
+              <text lang="en" data-lane="4" transform="translate(19 342) rotate(-90)">ERP</text>
+              <text lang="ar" data-lane="4" transform="translate(19 342) rotate(-90)">ERP</text>
             </g>
 
             <!-- sequence flows -->
@@ -217,52 +224,52 @@
             <!-- nodes -->
             <g class="node event" data-node="start">
               <circle cx="80" cy="38" r="15"/>
-              <use href="#i-mail" x="71" y="29" width="18" height="18"/>
-              <text class="label" lang="en" x="80" y="69">New invoice</text>
-              <text class="label" lang="ar" x="80" y="69">فاتورة جديدة</text>
+              <use data-start-icon href="#i-mail" x="71" y="29" width="18" height="18"/>
+              <text data-label="start" class="label" lang="en" x="80" y="69">New invoice</text>
+              <text data-label="start" class="label" lang="ar" x="80" y="69">فاتورة جديدة</text>
             </g>
             <g class="node task" data-node="rpa">
               <rect x="108" y="92" width="124" height="44" rx="9"/>
               <use href="#i-robot" x="114" y="97" width="13" height="13"/>
-              <text class="label" lang="en" x="176" y="118">Save the PDF</text>
-              <text class="label" lang="ar" x="176" y="118">حفظ المرفق</text>
+              <text data-label="rpa" class="label" lang="en" x="176" y="118">Save the PDF</text>
+              <text data-label="rpa" class="label" lang="ar" x="176" y="118">حفظ المرفق</text>
             </g>
             <g class="node task is-ai" data-node="ai">
               <rect x="238" y="168" width="124" height="44" rx="9"/>
               <use href="#i-scan" x="244" y="173" width="13" height="13"/>
-              <text class="label" lang="en" x="306" y="194">Read the fields</text>
-              <text class="label" lang="ar" x="306" y="194">قراءة البيانات</text>
+              <text data-label="ai" class="label" lang="en" x="306" y="194">Read the fields</text>
+              <text data-label="ai" class="label" lang="ar" x="306" y="194">قراءة البيانات</text>
             </g>
             <g class="node gateway is-ai" data-node="gw">
               <polygon points="410,167 433,190 410,213 387,190"/>
               <path class="gw-mark" d="M404.5 184.5l11 11M415.5 184.5l-11 11"/>
-              <text class="label small" lang="en" x="410" y="157">Certain?</text>
-              <text class="label small" lang="ar" x="410" y="157">مؤكدة؟</text>
+              <text data-label="gw" class="label small" lang="en" x="410" y="157">Certain?</text>
+              <text data-label="gw" class="label small" lang="ar" x="410" y="157">مؤكدة؟</text>
             </g>
             <g class="node task is-team" data-node="team">
               <rect x="348" y="244" width="124" height="44" rx="9"/>
               <use href="#i-user" x="354" y="249" width="13" height="13"/>
-              <text class="label" lang="en" x="416" y="270">Review it</text>
-              <text class="label" lang="ar" x="416" y="270">مراجعة الحالة</text>
+              <text data-label="team" class="label" lang="en" x="416" y="270">Review it</text>
+              <text data-label="team" class="label" lang="ar" x="416" y="270">مراجعة الحالة</text>
             </g>
             <g class="node task is-erp" data-node="erp">
               <rect x="438" y="320" width="124" height="44" rx="9"/>
               <use href="#i-plug" x="444" y="325" width="13" height="13"/>
-              <text class="label" lang="en" x="506" y="346">Post to ERP</text>
-              <text class="label" lang="ar" x="506" y="346">ترحيل إلى ERP</text>
+              <text data-label="erp" class="label" lang="en" x="506" y="346">Post to ERP</text>
+              <text data-label="erp" class="label" lang="ar" x="506" y="346">ترحيل إلى ERP</text>
             </g>
             <g class="node event is-end" data-node="end">
               <circle cx="600" cy="342" r="14"/>
               <use class="end-check" href="#i-check" x="592" y="334" width="16" height="16"/>
-              <text class="label" lang="en" x="600" y="374">Done</text>
-              <text class="label" lang="ar" x="600" y="374">تم</text>
+              <text data-label="end" class="label" lang="en" x="600" y="374">Done</text>
+              <text data-label="end" class="label" lang="ar" x="600" y="374">تم</text>
             </g>
 
             <circle class="token" data-token r="5.5" cx="80" cy="38" filter="url(#glow)"/>
           </svg>
 
           <ol class="mini" aria-hidden="true">
-            <li class="m-event" data-node="start"><svg class="icon"><use href="#i-mail"/></svg></li>
+            <li class="m-event" data-node="start"><svg class="icon"><use data-start-icon href="#i-mail"/></svg></li>
             <li class="m-task" data-node="rpa"><svg class="icon"><use href="#i-robot"/></svg></li>
             <li class="m-task is-ai" data-node="ai"><svg class="icon"><use href="#i-scan"/></svg></li>
             <li class="m-gw is-ai" data-node="gw"><span></span></li>
@@ -341,6 +348,7 @@
             <p lang="en">I build the Appian side of a full implementation hands-on: process design, interfaces, records, business rules, integrations and security.</p>
             <p lang="ar">أبني جانب Appian عملياً في مشروع متكامل: تصميم الإجراءات والواجهات والسجلات وقواعد العمل والتكاملات والصلاحيات.</p>
             <ul class="chips"><li class="chip">Appian</li><li class="chip">BPMN</li><li class="chip">Web APIs</li></ul>
+            <button class="project-more" type="button" data-case="bank"><span lang="en">See the details</span><span lang="ar">عرض التفاصيل</span></button>
           </li>
           <li class="project" data-sector="gov">
             <p class="project-sector"><span lang="en">Government</span><span lang="ar">قطاع حكومي</span></p>
@@ -348,6 +356,7 @@
             <p lang="en">I own the Appian workstream of a platform where Appian is the core workflow engine, integrated with .NET services and MuleSoft and paired with Flutter and Vue.js front ends.</p>
             <p lang="ar">أتولى مسار Appian في منصة يكون فيها Appian محرك سير العمل الأساسي، مع تكامل مع خدمات <bdi>.NET</bdi> وMuleSoft وواجهات مبنية بـ Flutter وVue.js.</p>
             <ul class="chips"><li class="chip">Appian</li><li class="chip">.NET</li><li class="chip">MuleSoft</li></ul>
+            <button class="project-more" type="button" data-case="gov"><span lang="en">See the details</span><span lang="ar">عرض التفاصيل</span></button>
           </li>
         </ul>
 
@@ -488,6 +497,48 @@
       </div>
     </section>
 
+    <!-- Savings calculator -->
+    <section class="section" id="savings" aria-labelledby="savings-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="savings-title"><span lang="en">What could one task save?</span><span lang="ar">كم ممكن أن توفّر مهمة واحدة؟</span></h2>
+          <p lang="en">Set the sliders for one manual task in your team. The estimate updates as you move them.</p>
+          <p lang="ar">حرّك المؤشرات لتطابق مهمة يدوية واحدة في فريقك، ويتحدّث التقدير مباشرة.</p>
+        </header>
+        <div class="calc" data-calc>
+          <div class="calc-inputs">
+            <label class="field">
+              <span class="field-top"><span class="field-label"><span lang="en">Times a day</span><span lang="ar">كم مرة في اليوم</span></span><output class="field-value" data-out="times">40</output></span>
+              <input type="range" min="1" max="500" step="1" value="40" data-in="times">
+            </label>
+            <label class="field">
+              <span class="field-top"><span class="field-label"><span lang="en">Minutes each time</span><span lang="ar">كم دقيقة كل مرة</span></span><output class="field-value" data-out="minutes">6</output></span>
+              <input type="range" min="1" max="60" step="1" value="6" data-in="minutes">
+            </label>
+            <label class="field">
+              <span class="field-top"><span class="field-label"><span lang="en">Share that can run by itself</span><span lang="ar">النسبة التي يمكن أن تعمل وحدها</span></span><output class="field-value" data-out="share">80%</output></span>
+              <input type="range" min="10" max="100" step="5" value="80" data-in="share">
+            </label>
+            <p class="calc-note"><span lang="en">Based on 250 working days a year.</span><span lang="ar">على أساس 250 يوم عمل في السنة.</span></p>
+          </div>
+          <div class="calc-result">
+            <p class="result-label"><span lang="en">Hours saved a year</span><span lang="ar">ساعات توفَّر في السنة</span></p>
+            <p class="result-big" data-out="hours" aria-live="polite">800</p>
+            <p class="result-sub"><span lang="en">About <strong data-out="fte">0.4</strong> of a full-time job, every year.</span><span lang="ar">تقريباً <strong data-out="fte">0.4</strong> من وظيفة بدوام كامل، كل سنة.</span></p>
+            <div class="bars" aria-hidden="true">
+              <div class="bar-row"><span class="bar-name"><span lang="en">Today</span><span lang="ar">اليوم</span></span><span class="bar"><span class="bar-fill is-manual"></span></span><span class="bar-val"><span data-out="manual">1,000</span> <span lang="en">h</span><span lang="ar">ساعة</span></span></div>
+              <div class="bar-row"><span class="bar-name"><span lang="en">Automated</span><span lang="ar">بعد الأتمتة</span></span><span class="bar"><span class="bar-fill is-auto"></span></span><span class="bar-val"><span data-out="left">200</span> <span lang="en">h</span><span lang="ar">ساعة</span></span></div>
+            </div>
+            <a class="btn btn-primary" data-calc-mail href="#contact">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span lang="en">Talk to me about this task</span><span lang="ar">كلّمني عن هذه المهمة</span>
+            </a>
+            <p class="calc-disclaimer"><span lang="en">A rough estimate from your numbers, not a quote.</span><span lang="ar">تقدير تقريبي من أرقامك، وليس عرض سعر.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
@@ -516,6 +567,72 @@
       </div>
     </section>
   </main>
+
+  <dialog class="case-dialog" id="case-bank" data-sector="bank" aria-labelledby="case-bank-title">
+    <div class="case-inner">
+      <button class="case-close" type="button" data-close aria-label="Close" data-aria-en="Close" data-aria-ar="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="project-sector"><span lang="en">Banking</span><span lang="ar">بنوك</span></p>
+      <h3 id="case-bank-title"><span lang="en">Enterprise Appian implementation</span><span lang="ar">تنفيذ Appian متكامل لبنك</span></h3>
+      <p class="case-lead" lang="en">A full enterprise implementation on Appian for a bank. I build the Appian side hands-on, from the process model through to security.</p>
+      <p class="case-lead" lang="ar">تنفيذ متكامل على Appian لبنك. أبني جانب Appian بنفسي، من نموذج الإجراء حتى الصلاحيات.</p>
+      <h4><span lang="en">How it fits together</span><span lang="ar">كيف تترابط الأجزاء</span></h4>
+      <ol class="arch">
+        <li class="arch-node"><span class="arch-kind"><span lang="en">Users</span><span lang="ar">المستخدمون</span></span><span class="arch-name"><span lang="en">SAIL interfaces</span><span lang="ar">واجهات SAIL</span></span></li>
+        <li class="arch-node is-core"><span class="arch-kind"><span lang="en">Appian</span><span lang="ar">Appian</span></span><span class="arch-name"><span lang="en">Process models, records, business rules and security</span><span lang="ar">نماذج الإجراءات والسجلات وقواعد العمل والصلاحيات</span></span></li>
+        <li class="arch-node"><span class="arch-kind"><span lang="en">Integrations</span><span lang="ar">التكاملات</span></span><span class="arch-name"><span lang="en">Connected systems and Web APIs to the bank’s other systems</span><span lang="ar">Connected Systems وواجهات Web API مع أنظمة البنك الأخرى</span></span></li>
+      </ol>
+      <div class="case-cols">
+        <section>
+          <h4><span lang="en">What I build</span><span lang="ar">ما أبنيه</span></h4>
+          <ul class="case-list">
+          <li><span lang="en">Process models: the workflow itself, designed in BPMN.</span><span lang="ar">نماذج الإجراءات: مسار العمل نفسه، مصمَّم بـ BPMN.</span></li>
+          <li><span lang="en">SAIL interfaces for the people who work each case.</span><span lang="ar">واجهات SAIL للموظفين الذين يعملون على كل حالة.</span></li>
+          <li><span lang="en">Record types that keep each case’s data in one place.</span><span lang="ar">أنواع سجلات تجمع بيانات كل حالة في مكان واحد.</span></li>
+          <li><span lang="en">Business rules that hold the logic, separate from the screens.</span><span lang="ar">قواعد عمل تحمل المنطق بعيداً عن الشاشات.</span></li>
+          <li><span lang="en">Integrations through connected systems and Web APIs.</span><span lang="ar">تكاملات عبر Connected Systems وواجهات Web API.</span></li>
+          <li><span lang="en">Security: groups and permissions, so each user sees only their part.</span><span lang="ar">الصلاحيات: مجموعات وأذونات ليرى كل مستخدم ما يخصه فقط.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h4><span lang="en">Stack</span><span lang="ar">التقنيات</span></h4>
+          <ul class="chips"><li class="chip">Appian</li><li class="chip">SAIL</li><li class="chip">BPMN</li><li class="chip">Record types</li><li class="chip">Expression rules</li><li class="chip">Web APIs</li></ul>
+          <p class="case-note"><span lang="en">The client's name is confidential.</span><span lang="ar">اسم العميل سري.</span></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="case-gov" data-sector="gov" aria-labelledby="case-gov-title">
+    <div class="case-inner">
+      <button class="case-close" type="button" data-close aria-label="Close" data-aria-en="Close" data-aria-ar="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="project-sector"><span lang="en">Government</span><span lang="ar">قطاع حكومي</span></p>
+      <h3 id="case-gov-title"><span lang="en">Executive office digitalization</span><span lang="ar">رقمنة مكتب تنفيذي</span></h3>
+      <p class="case-lead" lang="en">A digitalization platform for an executive office, with Appian as the core workflow engine. I own the Appian workstream.</p>
+      <p class="case-lead" lang="ar">منصة رقمنة لمكتب تنفيذي، يكون فيها Appian محرك سير العمل الأساسي. أتولى مسار Appian فيها.</p>
+      <h4><span lang="en">How it fits together</span><span lang="ar">كيف تترابط الأجزاء</span></h4>
+      <ol class="arch">
+        <li class="arch-node"><span class="arch-kind"><span lang="en">Front ends</span><span lang="ar">الواجهات</span></span><span class="arch-name"><span lang="en">Flutter and Vue.js apps</span><span lang="ar">تطبيقات Flutter وVue.js</span></span></li>
+        <li class="arch-node is-core"><span class="arch-kind"><span lang="en">Appian</span><span lang="ar">Appian</span></span><span class="arch-name"><span lang="en">The core workflow engine</span><span lang="ar">محرك سير العمل الأساسي</span></span></li>
+        <li class="arch-node"><span class="arch-kind"><span lang="en">Integration</span><span lang="ar">التكامل</span></span><span class="arch-name"><span lang="en">.NET services and MuleSoft</span><span lang="ar">خدمات <bdi>.NET</bdi> وMuleSoft</span></span></li>
+      </ol>
+      <div class="case-cols">
+        <section>
+          <h4><span lang="en">What I build</span><span lang="ar">ما أبنيه</span></h4>
+          <ul class="case-list">
+          <li><span lang="en">The workflow engine: Appian process models that run the platform’s workflows.</span><span lang="ar">محرك سير العمل: نماذج إجراءات Appian التي تشغّل مسارات عمل المنصة.</span></li>
+          <li><span lang="en">Integrations with .NET services and MuleSoft, coordinated with the backend and integration teams.</span><span lang="ar">تكاملات مع خدمات <bdi>.NET</bdi> وMuleSoft بالتنسيق مع فرق الأنظمة الخلفية والتكامل.</span></li>
+          <li><span lang="en">Working with the Flutter and Vue.js front-end teams on how their apps connect to the workflows.</span><span lang="ar">العمل مع فرق واجهات Flutter وVue.js على طريقة ربط تطبيقاتهم بمسارات العمل.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h4><span lang="en">Stack</span><span lang="ar">التقنيات</span></h4>
+          <ul class="chips"><li class="chip">Appian</li><li class="chip">BPMN</li><li class="chip">MuleSoft</li><li class="chip">.NET</li><li class="chip">Flutter</li><li class="chip">Vue.js</li></ul>
+          <p class="case-note"><span lang="en">The client's name is confidential.</span><span lang="ar">اسم العميل سري.</span></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
