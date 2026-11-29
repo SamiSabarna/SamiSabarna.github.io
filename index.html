@@ -110,6 +110,7 @@
         <span class="lang-name keep" lang="en" data-for="ar">English</span>
       </button>
     </div>
+    <div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
   </header>
 
   <main id="main">
@@ -342,7 +343,7 @@
         </header>
 
         <ul class="projects">
-          <li class="project" data-sector="bank">
+          <li class="project spot" data-sector="bank">
             <p class="project-sector"><span lang="en">Banking</span><span lang="ar">بنوك</span></p>
             <h3><span lang="en">Enterprise Appian implementation</span><span lang="ar">تنفيذ Appian متكامل لبنك</span></h3>
             <p lang="en">I build the Appian side of a full implementation hands-on: process design, interfaces, records, business rules, integrations and security.</p>
@@ -350,7 +351,7 @@
             <ul class="chips"><li class="chip">Appian</li><li class="chip">BPMN</li><li class="chip">Web APIs</li></ul>
             <button class="project-more" type="button" data-case="bank"><span lang="en">See the details</span><span lang="ar">عرض التفاصيل</span></button>
           </li>
-          <li class="project" data-sector="gov">
+          <li class="project spot" data-sector="gov">
             <p class="project-sector"><span lang="en">Government</span><span lang="ar">قطاع حكومي</span></p>
             <h3><span lang="en">Executive office digitalization</span><span lang="ar">رقمنة مكتب تنفيذي</span></h3>
             <p lang="en">I own the Appian workstream of a platform where Appian is the core workflow engine, integrated with .NET services and MuleSoft and paired with Flutter and Vue.js front ends.</p>
@@ -363,39 +364,117 @@
       </div>
     </section>
 
+    <!-- Try a workflow -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="demo-title"><span lang="en">Try a workflow</span><span lang="ar">جرّب مسار عمل بنفسك</span></h2>
+          <p lang="en">A small expense approval, built the way I build in Appian: an interface, a business rule, a process and a record. Submit a request and follow it through.</p>
+          <p lang="ar">طلب مصاريف صغير مبني بنفس طريقتي في Appian: واجهة، وقاعدة عمل، ومسار إجراء، وسجل. قدّم طلباً وتابعه حتى النهاية.</p>
+        </header>
+        <div class="demo" data-demo>
+          <form class="demo-panel demo-form spot" data-demo-form novalidate>
+            <p class="demo-tag"><span lang="en">Interface</span><span lang="ar">الواجهة</span></p>
+            <label class="demo-field">
+              <span class="demo-label"><span lang="en">Expense type</span><span lang="ar">نوع المصروف</span></span>
+              <select name="type" data-demo-type>
+                <option value="travel" data-en="Travel" data-ar="سفر">Travel</option>
+                <option value="equipment" data-en="Equipment" data-ar="معدات">Equipment</option>
+                <option value="training" data-en="Training course" data-ar="دورة تدريبية">Training course</option>
+              </select>
+            </label>
+            <label class="demo-field">
+              <span class="demo-label"><span lang="en">Amount (JOD)</span><span lang="ar">المبلغ (دينار)</span></span>
+              <input type="number" name="amount" min="1" max="100000" step="1" value="750" inputmode="numeric" data-demo-amount>
+            </label>
+            <p class="demo-rule"><span class="demo-rule-tag"><span lang="en">Rule</span><span lang="ar">قاعدة</span></span><span lang="en">Above 500 JOD needs a manager’s approval.</span><span lang="ar">أكثر من 500 دينار يحتاج موافقة المدير.</span></p>
+            <button class="btn btn-primary" type="submit" data-demo-submit><span lang="en">Submit request</span><span lang="ar">قدّم الطلب</span></button>
+            <p class="demo-error" data-demo-error hidden><span lang="en">Enter an amount above zero.</span><span lang="ar">أدخل مبلغاً أكبر من صفر.</span></p>
+          </form>
+          <div class="demo-panel demo-process spot">
+            <p class="demo-tag"><span lang="en">Process model</span><span lang="ar">نموذج الإجراء</span></p>
+            <ol class="demo-flow" data-demo-flow>
+            <li class="dn dn-event" data-step="submit"><span class="dn-shape" aria-hidden="true"></span><span class="dn-label"><span lang="en">Submitted</span><span lang="ar">تقديم</span></span></li>
+            <li class="dn dn-task" data-step="check"><span class="dn-shape" aria-hidden="true"></span><span class="dn-label"><span lang="en">Check the rule</span><span lang="ar">فحص القاعدة</span></span></li>
+            <li class="dn dn-gw" data-step="gw"><span class="dn-shape" aria-hidden="true"></span><span class="dn-label"><span lang="en">Over 500?</span><span lang="ar">أكثر من 500؟</span></span></li>
+            <li class="dn dn-task dn-user" data-step="approve"><span class="dn-shape" aria-hidden="true"></span><span class="dn-label"><span lang="en">Manager approves</span><span lang="ar">موافقة المدير</span></span></li>
+            <li class="dn dn-task" data-step="pay"><span class="dn-shape" aria-hidden="true"></span><span class="dn-label"><span lang="en">Send to finance</span><span lang="ar">إرسال للمالية</span></span></li>
+            <li class="dn dn-event dn-end" data-step="end"><span class="dn-shape" aria-hidden="true"></span><span class="dn-label"><span lang="en">Closed</span><span lang="ar">إغلاق</span></span></li>
+            </ol>
+            <div class="demo-task" data-demo-task hidden>
+              <p class="demo-task-text" data-demo-task-text></p>
+              <div class="actions">
+                <button class="btn btn-primary" type="button" data-decision="approve"><span lang="en">Approve</span><span lang="ar">موافقة</span></button>
+                <button class="btn btn-ghost" type="button" data-decision="reject"><span lang="en">Reject</span><span lang="ar">رفض</span></button>
+              </div>
+            </div>
+            <p class="demo-status" data-demo-status aria-live="polite"></p>
+          </div>
+          <div class="demo-panel demo-records spot">
+            <p class="demo-tag"><span lang="en">Record</span><span lang="ar">السجل</span></p>
+            <div class="demo-table-wrap">
+              <table class="demo-table">
+                <thead><tr><th scope="col"><span lang="en">ID</span><span lang="ar">الرقم</span></th><th scope="col"><span lang="en">Type</span><span lang="ar">النوع</span></th><th scope="col"><span lang="en">Amount</span><span lang="ar">المبلغ</span></th><th scope="col"><span lang="en">Status</span><span lang="ar">الحالة</span></th></tr></thead>
+                <tbody data-demo-rows><tr class="demo-empty"><td colspan="4"><span lang="en">No requests yet. Submit one above.</span><span lang="ar">لا توجد طلبات بعد. قدّم طلباً من الواجهة.</span></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Experience -->
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <header class="section-head">
           <h2 id="experience-title"><span lang="en">Experience</span><span lang="ar">المسيرة المهنية</span></h2>
+          <p lang="en">My path so far, drawn as a process. Select a step to read about it.</p>
+          <p lang="ar">مسيرتي حتى الآن مرسومة كمسار إجراء. اختر أي خطوة لتقرأ عنها.</p>
         </header>
         <div class="exp-grid">
-          <ol class="timeline">
-            <li class="role is-current">
-              <h3><span lang="en">Team Lead</span><span lang="ar">قائد فريق</span></h3>
-              <p class="role-meta"><span class="role-org">Cyborg Automation Hub</span><span class="role-date"><span lang="en">Jan 2026 to present</span><span lang="ar">كانون الثاني 2026 حتى الآن</span></span></p>
-              <p lang="en">Design and build Appian solutions hands-on: SAIL interfaces, process models, record types, business rules, integrations, Web APIs and security.</p>
-              <p lang="ar">أصمّم حلول Appian وأبنيها بنفسي: واجهات SAIL ونماذج الإجراءات وأنواع السجلات وقواعد العمل والتكاملات وواجهات Web API والصلاحيات.</p>
-            </li>
-            <li class="role">
-              <h3><span lang="en">RPA Developer</span><span lang="ar">مطوّر RPA</span></h3>
-              <p class="role-meta"><span class="role-org">Cyborg Automation Hub</span><span class="role-date"><span lang="en">Aug 2024 to Jan 2026</span><span lang="ar">آب 2024 حتى كانون الثاني 2026</span></span></p>
-              <p lang="en">Delivered and supported 20+ Blue Prism processes, built integrations with REST APIs, web services, OCR and .NET, then moved into Appian development.</p>
-              <p lang="ar">سلّمت ودعمت أكثر من 20 إجراء على Blue Prism، وبنيت تكاملات مع واجهات REST وخدمات الويب وOCR و<bdi>.NET</bdi>، ثم انتقلت إلى تطوير Appian.</p>
-            </li>
-            <li class="role">
-              <h3><span lang="en">Blue Prism RPA Training</span><span lang="ar">تدريب Blue Prism RPA</span></h3>
-              <p class="role-meta"><span class="role-org">Cyborg Automation Hub</span><span class="role-date"><span lang="en">May 2024 to Jul 2024</span><span lang="ar">أيار 2024 حتى تموز 2024</span></span></p>
-              <p lang="en">Intensive hands-on training in enterprise RPA development.</p>
-              <p lang="ar">تدريب عملي مكثف على تطوير أتمتة العمليات للمؤسسات.</p>
-            </li>
-            <li class="role">
-              <h3><span lang="en">Full Stack Developer</span><span lang="ar">مطوّر Full Stack</span></h3>
-              <p class="role-meta"><span class="role-org">Nextwo Co.</span><span class="role-date"><span lang="en">Aug 2023 to Nov 2023</span><span lang="ar">آب 2023 حتى تشرين الثاني 2023</span></span></p>
-              <p lang="en">Built and deployed web applications with ASP.NET Core MVC, C#, HTML, CSS and JavaScript.</p>
-              <p lang="ar">بنيت تطبيقات ويب ونشرتها باستخدام ASP.NET Core MVC و<bdi>C#</bdi> وHTML وCSS وJavaScript.</p>
-            </li>
-          </ol>
+          <div class="career" data-career>
+            <ol class="career-path">
+              <li class="cp cp-event" aria-hidden="true"><span class="cp-shape"></span><span class="cp-label">2019</span></li>
+              <li class="cp cp-task"><button type="button" class="cp-btn" data-step="edu" aria-pressed="false"><span class="cp-title"><span lang="en">BSc Computer Science</span><span lang="ar">بكالوريوس علم الحاسوب</span></span><span class="cp-meta">2019–2023</span></button></li>
+              <li class="cp cp-task"><button type="button" class="cp-btn" data-step="fullstack" aria-pressed="false"><span class="cp-title"><span lang="en">Full Stack Developer</span><span lang="ar">مطوّر Full Stack</span></span><span class="cp-meta">2023</span></button></li>
+              <li class="cp cp-task"><button type="button" class="cp-btn" data-step="training" aria-pressed="false"><span class="cp-title"><span lang="en">Blue Prism training</span><span lang="ar">تدريب Blue Prism</span></span><span class="cp-meta">2024</span></button></li>
+              <li class="cp cp-task"><button type="button" class="cp-btn" data-step="rpa" aria-pressed="false"><span class="cp-title"><span lang="en">RPA Developer</span><span lang="ar">مطوّر RPA</span></span><span class="cp-meta">2024–2026</span></button></li>
+              <li class="cp cp-task is-current"><button type="button" class="cp-btn" data-step="lead" aria-pressed="true"><span class="cp-title"><span lang="en">Team Lead</span><span lang="ar">قائد فريق</span></span><span class="cp-meta"><span lang="en">2026 to now</span><span lang="ar">2026 حتى الآن</span></span></button></li>
+              <li class="cp cp-event cp-now" aria-hidden="true"><span class="cp-shape"></span><span class="cp-label"><span lang="en">Now</span><span lang="ar">الآن</span></span></li>
+            </ol>
+            <div class="career-detail">
+              <article class="career-panel" data-panel="lead">
+                <h3><span lang="en">Team Lead</span><span lang="ar">قائد فريق</span></h3>
+                <p class="role-meta"><span class="role-org">Cyborg Automation Hub</span><span class="role-date"><span lang="en">Jan 2026 to present</span><span lang="ar">كانون الثاني 2026 حتى الآن</span></span></p>
+                <p lang="en">Design and build Appian solutions hands-on: SAIL interfaces, process models, record types, business rules, integrations, Web APIs and security.</p>
+                <p lang="ar">أصمّم حلول Appian وأبنيها بنفسي: واجهات SAIL ونماذج الإجراءات وأنواع السجلات وقواعد العمل والتكاملات وواجهات Web API والصلاحيات.</p>
+              </article>
+              <article class="career-panel" data-panel="rpa">
+                <h3><span lang="en">RPA Developer</span><span lang="ar">مطوّر RPA</span></h3>
+                <p class="role-meta"><span class="role-org">Cyborg Automation Hub</span><span class="role-date"><span lang="en">Aug 2024 to Jan 2026</span><span lang="ar">آب 2024 حتى كانون الثاني 2026</span></span></p>
+                <p lang="en">Delivered and supported 20+ Blue Prism processes, built integrations with REST APIs, web services, OCR and .NET, then moved into Appian development.</p>
+                <p lang="ar">سلّمت ودعمت أكثر من 20 إجراء على Blue Prism، وبنيت تكاملات مع واجهات REST وخدمات الويب وOCR و<bdi>.NET</bdi>، ثم انتقلت إلى تطوير Appian.</p>
+              </article>
+              <article class="career-panel" data-panel="training">
+                <h3><span lang="en">Blue Prism RPA Training</span><span lang="ar">تدريب Blue Prism RPA</span></h3>
+                <p class="role-meta"><span class="role-org">Cyborg Automation Hub</span><span class="role-date"><span lang="en">May 2024 to Jul 2024</span><span lang="ar">أيار 2024 حتى تموز 2024</span></span></p>
+                <p lang="en">Intensive hands-on training in enterprise RPA development.</p>
+                <p lang="ar">تدريب عملي مكثف على تطوير أتمتة العمليات للمؤسسات.</p>
+              </article>
+              <article class="career-panel" data-panel="fullstack">
+                <h3><span lang="en">Full Stack Developer</span><span lang="ar">مطوّر Full Stack</span></h3>
+                <p class="role-meta"><span class="role-org">Nextwo Co.</span><span class="role-date"><span lang="en">Aug 2023 to Nov 2023</span><span lang="ar">آب 2023 حتى تشرين الثاني 2023</span></span></p>
+                <p lang="en">Built and deployed web applications with ASP.NET Core MVC, C#, HTML, CSS and JavaScript.</p>
+                <p lang="ar">بنيت تطبيقات ويب ونشرتها باستخدام ASP.NET Core MVC و<bdi>C#</bdi> وHTML وCSS وJavaScript.</p>
+              </article>
+              <article class="career-panel" data-panel="edu">
+                <h3><span lang="en">Bachelor of Computer Science</span><span lang="ar">بكالوريوس علم الحاسوب</span></h3>
+                <p class="role-meta"><span class="role-org"><span lang="en">Al-Ahliyya Amman University</span><span lang="ar">جامعة عمّان الأهلية</span></span><span class="role-date"><span lang="en">2019 to 2023</span><span lang="ar">2019 حتى 2023</span></span></p>
+                <p lang="en">Graduated with a GPA of 3.37 out of 4.0.</p>
+                <p lang="ar">تخرّجت بمعدل 3.37 من 4.0.</p>
+              </article>
+            </div>
+          </div>
 
           <div class="exp-side">
             <h3 class="exp-side-title"><span lang="en">Certifications</span><span lang="ar">الشهادات</span></h3>
@@ -404,10 +483,6 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-seal"/></svg><span><strong>Blue Prism Certified Professional Developer (APD01)</strong><span class="cert-org">SS&amp;C Blue Prism</span></span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-seal"/></svg><span><strong>Blue Prism Certified Developer (AD01)</strong><span class="cert-org">SS&amp;C Blue Prism</span></span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-seal"/></svg><span><strong>Claude Certified Developer, Foundations</strong><span class="cert-org">Anthropic, 2026</span></span></li>
-            </ul>
-            <h3 class="exp-side-title"><span lang="en">Education</span><span lang="ar">التعليم</span></h3>
-            <ul class="cert-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span><strong><span lang="en">Bachelor of Computer Science</span><span lang="ar">بكالوريوس علم الحاسوب</span></strong><span class="cert-org"><span lang="en">Al-Ahliyya Amman University, 2019 to 2023</span><span lang="ar">جامعة عمّان الأهلية، 2019 حتى 2023</span></span></span></li>
             </ul>
             <a class="btn btn-ghost" href="assets/Sami_Sabarna_CV.pdf" download="Sami_Sabarna_CV.pdf">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
@@ -423,39 +498,30 @@
       <div class="wrap">
         <header class="section-head">
           <h2 id="toolbox-title"><span lang="en">Toolbox</span><span lang="ar">الأدوات</span></h2>
-          <p lang="en">The platforms and tools I work with most.</p>
-          <p lang="ar">المنصات والأدوات التي أعمل بها أكثر من غيرها.</p>
+          <p lang="en">Where each tool sits in a solution, from the screen down to the data. Pick a group to highlight it.</p>
+          <p lang="ar">مكان كل أداة في الحل، من الشاشة حتى البيانات. اختر مجموعة لإبرازها.</p>
         </header>
-        <dl class="tools">
-          <div class="tools-row">
-            <dt>Appian</dt>
-            <dd><ul class="chips"><li class="chip">SAIL interfaces</li><li class="chip">Process models</li><li class="chip">Record types</li><li class="chip">Expression rules</li><li class="chip">CDTs</li><li class="chip">Connected systems</li><li class="chip">Web APIs</li><li class="chip">Smart services</li><li class="chip">Security</li></ul></dd>
+        <div class="stack" data-stack>
+          <div class="stack-filters" role="group" aria-label="Highlight tools" data-aria-en="Highlight tools" data-aria-ar="إبراز الأدوات">
+            <button type="button" class="stack-filter" data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="ar">الكل</span></button>
+            <button type="button" class="stack-filter" data-filter="appian" aria-pressed="false"><span lang="en">Appian</span><span lang="ar">Appian</span></button>
+            <button type="button" class="stack-filter" data-filter="rpa" aria-pressed="false"><span lang="en">RPA</span><span lang="ar">RPA</span></button>
+            <button type="button" class="stack-filter" data-filter="code" aria-pressed="false"><span lang="en">Code</span><span lang="ar">البرمجة</span></button>
+            <button type="button" class="stack-filter" data-filter="data" aria-pressed="false"><span lang="en">Data</span><span lang="ar">البيانات</span></button>
+            <button type="button" class="stack-filter" data-filter="ai" aria-pressed="false"><span lang="en">AI</span><span lang="ar">الذكاء الاصطناعي</span></button>
           </div>
-          <div class="tools-row">
-            <dt>RPA</dt>
-            <dd><ul class="chips"><li class="chip">Blue Prism</li><li class="chip">n8n</li></ul></dd>
+          <div class="stack-grid">
+            <ol class="stack-layers">
+              <li class="layer"><p class="layer-name"><span lang="en">Interfaces</span><span lang="ar">الواجهات</span></p><ul class="chips"><li class="chip" data-tags="appian">SAIL interfaces</li><li class="chip" data-tags="code">ASP.NET Core</li><li class="chip" data-tags="code">JavaScript</li></ul></li>
+              <li class="layer"><p class="layer-name"><span lang="en">Process and rules</span><span lang="ar">الإجراءات والقواعد</span></p><ul class="chips"><li class="chip" data-tags="appian">Process models</li><li class="chip" data-tags="appian">Expression rules</li><li class="chip" data-tags="appian">Smart services</li><li class="chip" data-tags="appian rpa">BPMN</li><li class="chip" data-tags="rpa">Blue Prism</li><li class="chip" data-tags="rpa">n8n</li></ul></li>
+              <li class="layer"><p class="layer-name"><span lang="en">Code and services</span><span lang="ar">البرمجة والخدمات</span></p><ul class="chips"><li class="chip" data-tags="code">C#</li><li class="chip" data-tags="code">.NET</li><li class="chip" data-tags="code">Python</li><li class="chip" data-tags="code">REST APIs</li><li class="chip" data-tags="appian">Web APIs</li><li class="chip" data-tags="appian">Connected systems</li><li class="chip" data-tags="code">Postman</li></ul></li>
+              <li class="layer"><p class="layer-name"><span lang="en">Data</span><span lang="ar">البيانات</span></p><ul class="chips"><li class="chip" data-tags="appian">Record types</li><li class="chip" data-tags="appian">CDTs</li><li class="chip" data-tags="data">SQL Server</li><li class="chip" data-tags="data">Oracle SQL</li><li class="chip" data-tags="data">PL/SQL</li><li class="chip" data-tags="data">PostgreSQL</li><li class="chip" data-tags="data"><span lang="en">Database design</span><span lang="ar">تصميم قواعد البيانات</span></li></ul></li>
+              <li class="layer"><p class="layer-name"><span lang="en">AI</span><span lang="ar">الذكاء الاصطناعي</span></p><ul class="chips"><li class="chip" data-tags="ai"><span lang="en">LLM agents</span><span lang="ar">وكلاء LLM</span></li><li class="chip" data-tags="ai">Document AI</li><li class="chip" data-tags="ai rpa">OCR</li></ul></li>
+            </ol>
+            <div class="stack-rail"><p class="layer-name"><span lang="en">Delivery and security</span><span lang="ar">التسليم والأمان</span></p><ul class="chips"><li class="chip" data-tags="appian">Security</li><li class="chip" data-tags="code">Git</li><li class="chip" data-tags="code">Docker</li><li class="chip" data-tags="code">GitHub Actions</li><li class="chip" data-tags="code rpa"><span lang="en">Testing</span><span lang="ar">الاختبار</span></li></ul></div>
           </div>
-          <div class="tools-row">
-            <dt><span lang="en">Development</span><span lang="ar">البرمجة</span></dt>
-            <dd><ul class="chips"><li class="chip">C#</li><li class="chip">.NET</li><li class="chip">ASP.NET Core</li><li class="chip">JavaScript</li><li class="chip">Python</li><li class="chip">REST APIs</li><li class="chip">Postman</li></ul></dd>
-          </div>
-          <div class="tools-row">
-            <dt><span lang="en">Data</span><span lang="ar">البيانات</span></dt>
-            <dd><ul class="chips"><li class="chip">SQL Server</li><li class="chip">Oracle SQL</li><li class="chip">PL/SQL</li><li class="chip">PostgreSQL</li><li class="chip"><span lang="en">Database design</span><span lang="ar">تصميم قواعد البيانات</span></li></ul></dd>
-          </div>
-          <div class="tools-row">
-            <dt><span lang="en">AI</span><span lang="ar">الذكاء الاصطناعي</span></dt>
-            <dd><ul class="chips"><li class="chip"><span lang="en">LLM agents</span><span lang="ar">وكلاء LLM</span></li><li class="chip">Document AI</li><li class="chip">OCR</li></ul></dd>
-          </div>
-          <div class="tools-row">
-            <dt><span lang="en">Delivery</span><span lang="ar">التسليم والتشغيل</span></dt>
-            <dd><ul class="chips"><li class="chip">Git</li><li class="chip">Docker</li><li class="chip">GitHub Actions</li><li class="chip"><span lang="en">Testing</span><span lang="ar">الاختبار</span></li></ul></dd>
-          </div>
-          <div class="tools-row">
-            <dt><span lang="en">Also</span><span lang="ar">أدوات أخرى</span></dt>
-            <dd><ul class="chips"><li class="chip">Oracle APEX</li><li class="chip">Chorus</li></ul></dd>
-          </div>
-        </dl>
+          <p class="stack-also"><span lang="en">Also:</span><span lang="ar">أيضاً:</span> Oracle APEX, Chorus</p>
+        </div>
       </div>
     </section>
 

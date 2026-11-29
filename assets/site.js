@@ -74,6 +74,193 @@
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   });
 
+  /* ---------- Scroll progress and card spotlight ---------- */
+
+  const progress = document.querySelector('.progress');
+  if (progress) {
+    let ticking = false;
+    const paint = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      progress.style.setProperty('--p', String(pct));
+      progress.classList.toggle('is-on', pct > 0.005);
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  }
+
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.spot').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- Career path ---------- */
+
+  const career = document.querySelector('[data-career]');
+  if (career) {
+    const steps = career.querySelectorAll('[data-step]');
+    const panels = career.querySelectorAll('[data-panel]');
+    const show = (key) => {
+      steps.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-step') === key)));
+      panels.forEach((pnl) => { pnl.hidden = pnl.getAttribute('data-panel') !== key; });
+    };
+    steps.forEach((b) => b.addEventListener('click', () => show(b.getAttribute('data-step'))));
+    show('lead');
+  }
+
+  /* ---------- Stack map ---------- */
+
+  const stack = document.querySelector('[data-stack]');
+  if (stack) {
+    const filters = stack.querySelectorAll('[data-filter]');
+    const chipsAll = stack.querySelectorAll('[data-tags]');
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        stack.classList.toggle('is-filtered', f !== 'all');
+        chipsAll.forEach((c) => {
+          const on = f === 'all' || c.getAttribute('data-tags').split(' ').indexOf(f) !== -1;
+          c.classList.toggle('is-on', f !== 'all' && on);
+        });
+      });
+    });
+  }
+
+  /* ---------- Try a workflow ---------- */
+
+  const demo = document.querySelector('[data-demo]');
+  if (demo) {
+    const form = demo.querySelector('[data-demo-form]');
+    const typeSel = demo.querySelector('[data-demo-type]');
+    const amountIn = demo.querySelector('[data-demo-amount]');
+    const submitBtn = demo.querySelector('[data-demo-submit]');
+    const errorEl = demo.querySelector('[data-demo-error]');
+    const flowNodes = demo.querySelectorAll('[data-demo-flow] [data-step]');
+    const taskBox = demo.querySelector('[data-demo-task]');
+    const taskText = demo.querySelector('[data-demo-task-text]');
+    const statusEl = demo.querySelector('[data-demo-status]');
+    const rowsEl = demo.querySelector('[data-demo-rows]');
+    const fast = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nfDemo = new Intl.NumberFormat('en-US');
+    const T = {
+      types: { travel: ['Travel', 'سفر'], equipment: ['Equipment', 'معدات'], training: ['Training course', 'دورة تدريبية'] },
+      status: {
+        idle: ['Waiting for a request.', 'بانتظار طلب.'],
+        running: ['The process is running…', 'الإجراء يعمل…'],
+        waiting: ['Waiting for the manager. That’s you.', 'بانتظار المدير، وهو أنت.'],
+        approved: ['Approved and sent to finance.', 'تمت الموافقة وأُرسل للمالية.'],
+        auto: ['Under the limit, approved automatically.', 'أقل من الحد، تمت الموافقة تلقائياً.'],
+        rejected: ['Rejected. Nothing was sent to finance.', 'رُفض الطلب، ولم يُرسل شيء للمالية.']
+      },
+      rowStatus: {
+        progress: ['In progress', 'قيد التنفيذ'], waiting: ['Waiting for approval', 'بانتظار الموافقة'],
+        approved: ['Approved', 'موافق عليه'], auto: ['Auto-approved', 'موافقة تلقائية'], rejected: ['Rejected', 'مرفوض']
+      },
+      task: ['You’re the manager now. Request #%id: %type, %amount JOD.', 'أنت المدير الآن. الطلب رقم %id: %type، %amount دينار.']
+    };
+    const records = [];
+    let nextId = 1041;
+    let state = 'idle';
+    let current = null;
+    let pendingDecision = null;
+    const ix = () => (lang() === 'ar' ? 1 : 0);
+    const pause = (ms) => new Promise((r) => setTimeout(r, fast ? 0 : ms));
+    const node = (k) => demo.querySelector('[data-demo-flow] [data-step="' + k + '"]');
+    const mark = (k, cls) => { const n = node(k); n.classList.remove('is-active'); n.classList.add(cls); };
+    const activate = (k) => { node(k).classList.add('is-active'); };
+
+    function renderRows() {
+      if (!records.length) return;
+      rowsEl.textContent = '';
+      records.slice().reverse().forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.className = 'is-' + r.status;
+        const cells = ['#' + r.id, T.types[r.type][ix()], nfDemo.format(r.amount) + (ix() ? ' دينار' : ' JOD'), T.rowStatus[r.status][ix()]];
+        cells.forEach((c, i) => {
+          const td = document.createElement('td');
+          if (i === 3) { const b = document.createElement('span'); b.className = 'demo-badge'; b.textContent = c; td.append(b); }
+          else td.textContent = c;
+          tr.append(td);
+        });
+        rowsEl.append(tr);
+      });
+    }
+    function setStatus(key) { state = key; statusEl.textContent = T.status[key][ix()]; }
+    function paintOptions() {
+      typeSel.querySelectorAll('option').forEach((o) => { o.textContent = o.getAttribute('data-' + lang()); });
+    }
+    function paintTask() {
+      if (!current) return;
+      taskText.textContent = T.task[ix()].replace('%id', current.id).replace('%type', T.types[current.type][ix()]).replace('%amount', nfDemo.format(current.amount));
+    }
+    langListeners.push(() => { paintOptions(); setStatus(state); renderRows(); paintTask(); });
+
+    async function run(rec) {
+      submitBtn.disabled = true;
+      flowNodes.forEach((n) => n.classList.remove('is-active', 'is-done', 'is-skipped', 'is-rejected'));
+      setStatus('running');
+      activate('submit'); await pause(450); mark('submit', 'is-done');
+      activate('check'); await pause(600); mark('check', 'is-done');
+      activate('gw'); await pause(600); mark('gw', 'is-done');
+      if (rec.amount > 500) {
+        activate('approve');
+        rec.status = 'waiting'; renderRows();
+        current = rec; paintTask();
+        taskBox.hidden = false;
+        setStatus('waiting');
+        const decision = await new Promise((resolve) => { pendingDecision = resolve; });
+        taskBox.hidden = true;
+        if (decision === 'reject') {
+          mark('approve', 'is-rejected');
+          node('pay').classList.add('is-skipped');
+          activate('end'); await pause(450); mark('end', 'is-done');
+          rec.status = 'rejected'; setStatus('rejected');
+        } else {
+          mark('approve', 'is-done');
+          activate('pay'); await pause(600); mark('pay', 'is-done');
+          activate('end'); await pause(450); mark('end', 'is-done');
+          rec.status = 'approved'; setStatus('approved');
+        }
+      } else {
+        node('approve').classList.add('is-skipped');
+        activate('pay'); await pause(600); mark('pay', 'is-done');
+        activate('end'); await pause(450); mark('end', 'is-done');
+        rec.status = 'auto'; setStatus('auto');
+      }
+      current = null;
+      renderRows();
+      submitBtn.disabled = false;
+    }
+
+    demo.querySelectorAll('[data-decision]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (pendingDecision) { const r = pendingDecision; pendingDecision = null; r(b.getAttribute('data-decision')); }
+      });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+      const amount = Math.round(Number(amountIn.value));
+      if (!amount || amount < 1) { errorEl.hidden = false; amountIn.focus(); return; }
+      errorEl.hidden = true;
+      const rec = { id: nextId++, type: typeSel.value, amount, status: 'progress' };
+      records.push(rec);
+      if (records.length > 5) records.shift();
+      renderRows();
+      run(rec);
+    });
+    paintOptions();
+    setStatus('idle');
+  }
+
   applyLang(lang(), false);
 
   /* ---------- Process canvas ---------- */
