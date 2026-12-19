@@ -84,7 +84,7 @@ html[data-lang="ar"] .lang-name[data-for="en"] { display: none; }
 
 a { color: inherit; }
 img, svg { display: block; }
-h1, h2, h3, .logo, .intro-name { color: var(--text); font-family: var(--font-display); word-spacing: var(--display-word-spacing); }
+h1, h2, h3, .logo { color: var(--text); font-family: var(--font-display); word-spacing: var(--display-word-spacing); }
 p { margin: 0 0 1em; }
 
 :focus-visible {
@@ -280,19 +280,6 @@ p { margin: 0 0 1em; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0 0 28px;
-  padding-inline-start: 16px;
-  border-inline-start: 3px solid var(--accent);
-  border-image: linear-gradient(180deg, var(--accent), var(--accent-2)) 1;
-}
-.intro-name { font-size: 1.125rem; font-weight: 560; color: var(--text); }
-.intro-role { font-size: .9375rem; color: var(--muted); }
-.intro-role .sep { margin-inline: .35em; color: var(--line-2); }
-
 h1 {
   margin: 0 0 24px;
   font-size: clamp(2.5rem, 1.2rem + 3.3vw, 4.125rem);
@@ -307,6 +294,27 @@ html[lang="ar"] h1 {
   font-weight: 600;
   line-height: 1.32;
   font-variation-settings: normal;
+}
+
+/* The hero heading is the name; the role line sits right under it. */
+.hero h1 { margin-bottom: 12px; }
+.hero-role {
+  margin: 0 0 26px;
+  color: color-mix(in srgb, var(--accent) 62%, var(--text));
+  font-size: 1.0625rem;
+  font-weight: 450;
+  line-height: 1.45;
+}
+.hero-role .seg { white-space: nowrap; }
+.hero-role .sep { margin-inline: .35em; color: var(--line-2); }
+@media (min-width: 1000px) {
+  /* Two columns: sized so the three parts stay on one line. */
+  .hero-role { font-size: clamp(.9375rem, .1rem + 1.35vw, 1.1875rem); }
+}
+@media (max-width: 520px) {
+  /* Too narrow for one line: the role takes its own line. */
+  .hero-role .seg:first-child { display: block; }
+  .hero-role .seg:first-child + .sep { display: none; }
 }
 
 .lead {
